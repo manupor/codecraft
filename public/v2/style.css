@@ -490,7 +490,6 @@ svg path, svg rect { vector-effect: non-scaling-stroke; }
   .th-dlg__head { padding: var(--s-4); }
   .th-dlg__body { padding: 0 var(--s-4) var(--s-4); }
   .th-dlg__name { font-size: 1.5rem; }
-  .th-dlg__ctl .btn--line { display: none; }
   .guides { width: 50%; height: 50%; }
   .gh__label { display: none; }
   .gh--lang .gh__label { display: inline; }
