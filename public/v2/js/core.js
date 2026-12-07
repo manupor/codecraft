@@ -60,7 +60,7 @@
 
   // the nav takes a paper bar once the page moves
   const nav = document.querySelector('[data-nav]');
-  const dark = [...document.querySelectorAll('.made, .foot')];
+  const dark = [...document.querySelectorAll('.made, .foot, .cc-dark')];
   const stuck = () => {
     nav.classList.toggle('is-stuck', scrollY > 8);
     const y = nav.offsetHeight - 1;
