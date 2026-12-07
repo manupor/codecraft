@@ -90,10 +90,11 @@
   wheel.addEventListener('lostpointercapture', release);
 
   // a drag never opens a page; a click on a side page brings it round instead of opening it
-  // pointer capture retargets the click to the wheel, so the card comes from pointerdown and the front one is opened here
+  // pointer capture retargets the click to the wheel, so the card must be under both the press and the release, and the front one is opened here
   wheel.addEventListener('click', (e) => {
     const own = e.target.closest('.wheel__card');
-    const c = own || (e.target === wheel ? down : null); down = null;
+    const at = e.target === wheel && document.elementFromPoint(e.clientX, e.clientY);
+    const c = own || (at && at.closest('.wheel__card') === down ? down : null); down = null;
     if (!c) return;
     if (moved > 6) { e.preventDefault(); return; }
     const k = cards.indexOf(c);
