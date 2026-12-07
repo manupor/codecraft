@@ -56,6 +56,8 @@
     blocks.forEach((b) => b.classList.add('reveal'));
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     blocks.forEach((b) => io.observe(b));
+    const jump = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.querySelector(':scope > .reveal')?.classList.add('is-in');
+    addEventListener('hashchange', jump); jump();
   }
 
   // the nav takes a paper bar once the page moves
