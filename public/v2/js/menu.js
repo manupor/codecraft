@@ -17,5 +17,15 @@
   menu.inert = true;
   btn.addEventListener('click', () => set(!menu.classList.contains('is-open')));
   menu.addEventListener('click', (e) => { if (e.target === menu || e.target.closest('a')) set(false); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) set(false, true); });
+  document.addEventListener('click', (e) => { if (menu.classList.contains('is-open') && !menu.contains(e.target) && e.target.closest('a')) set(false); });
+  addEventListener('keydown', (e) => {
+    if (!menu.classList.contains('is-open')) return;
+    if (e.key === 'Escape') return set(false, true);
+    if (e.key !== 'Tab') return;
+    const stops = [btn, ...menu.querySelectorAll('a')];
+    const i = stops.indexOf(document.activeElement);
+    const next = stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length];
+    e.preventDefault();
+    next.focus({ preventScroll: true });
+  });
 })();
