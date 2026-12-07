@@ -34,13 +34,10 @@
   const layout = () => {
     const { W, T, spots } = place();
     const ux = up ? spots[row.indexOf(up)].x : null;
-    const half = hero.clientWidth / 2;
     spots.forEach(({ c, x }) => {
       // a shallow arc and a slight lean, from the card's place on screen
       const u = x / W, d = ux === null ? 0 : x - ux;
       let y = u * u * W * 0.055, r = u * 2.9;
-      // a card the hero clips entirely out of view takes no tab stop
-      c.tabIndex = Math.abs(x) - c.offsetWidth / 2 < half ? 0 : -1;
       if (c === up) { y -= W * 0.1; r *= 0.4; }
       else if (ux !== null) x += Math.sign(d) * W * (Math.abs(d) < W ? 0.06 : 0.035);
       // a card wrapping round the back of the loop jumps there instead of sliding across the hand
