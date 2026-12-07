@@ -87,8 +87,8 @@ const orgSchema = {
   description: "Codecraftt is a web design, branding, and digital development studio based in Costa Rica, founded by Manuel Portuguez. We design brand identities and build high-converting websites for law firms, professional service firms, and businesses across Costa Rica, the US, and Latin America. 10+ years of experience in UX/UI, branding, and full-stack development.",
   address: { "@type": "PostalAddress", addressLocality: "Curridabat", addressRegion: "San José", addressCountry: "CR" },
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "hello@codecraftt.com", telephone: "+50683442522", availableLanguage: ["English", "Spanish"] },
-  sameAs: ["https://github.com/manupor", "https://linkedin.com/in/manuelportuguez", "https://instagram.com/codecraftt", "https://manuportuguez.com"],
-  founder: { "@type": "Person", name: "Manuel Portuguez", url: "https://manuportuguez.com", jobTitle: "Founder, Web Designer & Developer" },
+  sameAs: ["https://github.com/manupor", "https://linkedin.com/in/manuelportuguez", "https://instagram.com/codecraftt"],
+  founder: { "@type": "Person", name: "Manuel Portuguez", jobTitle: "Founder, Web Designer & Developer" },
   knowsAbout: ["Web Design", "Brand Identity", "UX/UI Design", "Next.js", "Webflow", "Shopify", "WordPress", "Legaltech Costa Rica", "Diseño web Costa Rica", "Sitios web para abogados"],
   areaServed: ["Costa Rica", "United States", "Mexico", "Latin America"],
 };
