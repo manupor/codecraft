@@ -67,7 +67,6 @@
     if (e.button !== 0) return;
     drag = true; idle = false; target = null; vel = 0; moved = 0; lastX = e.clientX; lastT = performance.now();
     wheel.classList.add('is-drag');
-    try { wheel.setPointerCapture(e.pointerId); } catch (err) {}
     go();
   });
   wheel.addEventListener('pointermove', (e) => {
@@ -75,6 +74,8 @@
     const now = performance.now(), dx = e.clientX - lastX;
     const deg = dx * (step / (cards[0].offsetWidth * 0.9));
     turn += deg; moved += Math.abs(dx);
+    // capture only once it is a drag, so a plain click still reaches the card under the pointer
+    if (moved > 6 && !wheel.hasPointerCapture(e.pointerId)) { try { wheel.setPointerCapture(e.pointerId); } catch (err) {} }
     vel = deg / Math.max(1, now - lastT) * 16;
     lastX = e.clientX; lastT = now;
   });
