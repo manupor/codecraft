@@ -461,6 +461,7 @@ a.install:hover .install__go { transform: translateX(2px); }
 .foot__by { font-size: var(--text-small); color: var(--on-ink-muted); }
 .foot__by a { color: var(--on-ink); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: color var(--dur-fast) var(--ease), background-size var(--dur) var(--ease); }
 .foot__by a:hover { color: var(--accent); }
+.foot__name { color: var(--on-ink); font-weight: 400; }
 .foot__by [data-fill] { color: var(--on-ink); }
 
 /* ---------- arrival ---------- */
@@ -563,13 +564,11 @@ html.menu-open .nav .brand__logo { filter: none; }
 @media (max-width: 640px) { .cc-menu__panel { padding-inline: 1.25em; } .cc-menu__a { font-size: 1.5rem; } .cc-menu-btn { margin-left: 10px; } }
 
 .cred .head__sub { text-wrap: pretty; }
-.cred__link { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast) var(--ease); }
-.cred__link:hover { text-decoration-color: var(--accent); }
+.cred__name { color: var(--ink); font-weight: 500; }
 .cred__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); row-gap: var(--s-7); align-items: end; }
 .cred__pic { grid-column: 1 / span 4; margin: 0; }
-.cred__pic a { display: block; border-radius: var(--r); overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow-card); }
+.cred__frame { display: block; border-radius: var(--r); overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow-card); }
 .cred__pic img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; object-position: center top; transition: transform 600ms var(--ease-out); }
-.cred__pic a:hover img { transform: scale(1.02); }
 .cred__pic figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: var(--s-4); }
 .cred__pic figcaption b { font-size: var(--text-ui); font-weight: 500; color: var(--ink); }
 .cred__pic figcaption span { font-size: var(--text-small); color: var(--muted); }
