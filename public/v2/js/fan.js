@@ -99,7 +99,7 @@
     const dk = mix(pool), ph = mix(pool);
     let di = 0, pi = 0;
     const next = row.map((c) => (c.dataset.kind === 'desk' ? { ...dk[di++ % dk.length], kind: 'desk' } : { ...ph[pi++ % ph.length], kind: 'phone' }));
-    const imgs = next.map((p) => { const im = new Image(); im.src = `assets/work/${p.kind}/${p.slug}.webp`; return im; });
+    const imgs = next.map((p) => { const im = new Image(); im.src = `/v2/assets/work/${p.kind}/${p.slug}.webp`; return im; });
     up = null;
     row.forEach((c, k) => { c.style.transitionDelay = reduce ? '0ms' : `${(mid - Math.abs(k - mid)) * 30}ms`; });
     gather();

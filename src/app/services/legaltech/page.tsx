@@ -170,13 +170,13 @@ export default function LegaltechPage() {
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                href="/#contact"
+                href="/#install"
                 className="inline-flex items-center px-6 py-3 rounded-md bg-[#8b5cf6] text-white text-sm font-medium hover:bg-[#7c3aed] transition-colors"
               >
                 Agendar consulta gratuita
               </Link>
               <Link
-                href="/#services"
+                href="/#how"
                 className="inline-flex items-center px-6 py-3 rounded-md border border-[#ffffff15] text-[#9ca3af] text-sm font-medium hover:border-[#8b5cf6] hover:text-[#efece7] transition-colors"
               >
                 Ver todos los servicios
@@ -311,7 +311,7 @@ export default function LegaltechPage() {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
-                href="/#contact"
+                href="/#install"
                 className="inline-flex items-center px-8 py-3 rounded-md bg-[#8b5cf6] text-white text-sm font-medium hover:bg-[#7c3aed] transition-colors"
               >
                 Agendar consulta gratuita

@@ -39,7 +39,7 @@
     dMat.textContent = b.dataset.mat;
     frame.classList.add('is-loading');
     page.onload = () => frame.classList.remove('is-loading');
-    page.src = `assets/work/full/${b.dataset.slug}.webp`;
+    page.src = `/v2/assets/work/full/${b.dataset.slug}.webp`;
     page.alt = b.dataset.name;
     frame.scrollTop = 0;
     dOpen.href = b.dataset.url || b.href;
