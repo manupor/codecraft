@@ -32,6 +32,7 @@
   <script src="/v2/js/core.js" defer></script>
   <script src="/v2/js/headline.js" defer></script>
   <script src="/v2/js/fan.js" defer></script>
+  <script src="/v2/js/rays.js" defer></script>
   <script src="/v2/js/how.js" defer></script>
   <script src="/v2/js/themes.js" defer></script>
   <script src="/v2/js/wheel.js" defer></script>
@@ -83,7 +84,7 @@
   <main id="main">
 
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="bg" aria-hidden="true"><span class="guides guides--l"></span><span class="guides guides--r"></span></div>
+      <div class="bg" aria-hidden="true"><canvas class="rays" data-rays></canvas></div>
       <div class="wrap hero__copy">
         <h1 id="hero-title" class="hl" data-hl aria-label="The studio that ends generic software."><span class="hl__w hl__the">The</span> <span class="hl__w">studio</span> <span class="hl__w">that</span> <span class="hl__w">ends</span> <span class="hl__w">generic</span> <span class="hl__w">software.</span></h1>
         <script>/* the head opens on "A design skill" where there is motion to show the edit (js/headline.js) */(function(){var h=document.querySelector("[data-hl]");if(!h||!h.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var a=document.createElement("span");a.className="hl__w hl__a";a.textContent="A";a.setAttribute("aria-hidden","true");h.querySelector(".hl__the").before(a);h.classList.add("is-a")})();</script>
