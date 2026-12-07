@@ -98,6 +98,7 @@
   });
   fan.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
+    if (!e.buttons) { drag = null; return; }
     const dx = e.clientX - drag.x0;
     if (!drag.on) {
       if (Math.abs(dx) < 6) return;
