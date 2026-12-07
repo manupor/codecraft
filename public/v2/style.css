@@ -595,3 +595,8 @@ html.menu-open .nav .brand__logo { filter: none; }
 .tech__c span { font-size: var(--text-ui); font-weight: 500; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .tech__track { animation: none; } .tech__vp { overflow-x: auto; } .cc-menu, .cc-menu__panel, .cc-menu__a span, .cc-menu-btn__i { transition: none !important; } }
 /* /cc:extras */
+@media (max-width: 400px) {
+  .gh--cta { margin-right: 6px; padding: 0 12px; }
+  .cc-menu-btn { margin-left: 8px; }
+  .cc-menu-btn__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
