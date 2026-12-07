@@ -20,36 +20,36 @@
   const mid = (row.length - 1) / 2;
   let up = null, pan = 0;
 
-  // each card's place: its slot's centre along the row, a shallow arc, a slight lean
+  // the row is a loop: each card's centre along it, shifted by the drag and wrapped so the hand never runs out
   const place = () => {
     const W = desks[0].offsetWidth || 400, P = phones[0] ? phones[0].offsetWidth : W * 0.3;
     const gap = Math.max(14, W * 0.07);
     const xs = [];
     let x = 0;
     row.forEach((c, k) => { const w = c.dataset.kind === 'desk' ? W : P; if (k) x += gap; xs.push(x + w / 2); x += w; });
-    const c0 = xs[Math.round(mid)];
-    return row.map((c, k) => {
-      const dx = xs[k] - c0, u = dx / W;
-      return { c, x: dx, y: u * u * W * 0.055, r: u * 2.9 };
-    });
+    const c0 = xs[Math.round(mid)], T = x + gap;
+    const wrap = (v) => ((((v + T / 2) % T) + T) % T) - T / 2;
+    return { W, T, spots: row.map((c, k) => ({ c, x: wrap(xs[k] - c0 + pan) })) };
   };
   const layout = () => {
-    const W = desks[0].offsetWidth || 400;
-    const spots = place();
-    const ui = up ? row.indexOf(up) : -1;
+    const { W, T, spots } = place();
+    const ux = up ? spots[row.indexOf(up)].x : null;
     const half = hero.clientWidth / 2;
-    const lim = Math.abs(spots[0].x);
-    pan = Math.max(-lim, Math.min(lim, pan));
-    spots.forEach(({ c, x, y, r }, k) => {
-      x += pan;
+    spots.forEach(({ c, x }) => {
+      // a shallow arc and a slight lean, from the card's place on screen
+      const u = x / W, d = ux === null ? 0 : x - ux;
+      let y = u * u * W * 0.055, r = u * 2.9;
       // a card the hero clips entirely out of view takes no tab stop
       c.tabIndex = Math.abs(x) - c.offsetWidth / 2 < half ? 0 : -1;
-      if (ui >= 0) {
-        if (k === ui) { y -= W * 0.1; r *= 0.4; }
-        else x += Math.sign(k - ui) * W * (Math.abs(k - ui) === 1 ? 0.06 : 0.035);
-      }
+      if (c === up) { y -= W * 0.1; r *= 0.4; }
+      else if (ux !== null) x += Math.sign(d) * W * (Math.abs(d) < W ? 0.06 : 0.035);
+      // a card wrapping round the back of the loop jumps there instead of sliding across the hand
+      const jump = c._x !== undefined && Math.abs(x - c._x) > T / 2;
+      c._x = x;
+      if (jump) c.classList.add('is-wrap');
       c.style.setProperty('--t', `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`);
-      c.style.zIndex = String(20 - Math.round(Math.abs(k - mid) * 2));
+      if (jump) { void c.offsetWidth; c.classList.remove('is-wrap'); }
+      c.style.zIndex = String(20 - Math.round((Math.abs(x) / W) * 2));
       c.classList.toggle('is-up', c === up);
     });
     if (bar) {
@@ -57,7 +57,7 @@
       chips.forEach((ch, k) => ch.classList.toggle('is-pick', k === ui));
     }
   };
-  const gather = () => row.forEach((c, k) => { c.style.setProperty('--t', `translate(${(k - mid) * 4}px, 170%) rotate(${(k - mid) * 1.2}deg)`); c.classList.remove('is-up'); });
+  const gather = () => row.forEach((c, k) => { c.style.setProperty('--t', `translate(${(k - mid) * 4}px, 170%) rotate(${(k - mid) * 1.2}deg)`); c.classList.remove('is-up'); delete c._x; });
   const deal = (delay = 0) => {
     pan = 0;
     row.forEach((c, k) => { c.style.transitionDelay = reduce ? '0ms' : `${delay + Math.abs(k - mid) * 55}ms`; });
@@ -76,8 +76,8 @@
   hand.addEventListener('focusin', (e) => {
     const c = e.target.closest('.card'); if (!c) return;
     // a card tabbed to off screen slides the row until it's in view
-    const s = place()[row.indexOf(c)], half = hero.clientWidth / 2 - c.offsetWidth / 2;
-    if (Math.abs(s.x + pan) > half) pan = -s.x;
+    const x = place().spots[row.indexOf(c)].x;
+    if (Math.abs(x) > hero.clientWidth / 2 - c.offsetWidth / 2) pan -= x;
     lift(c);
   });
   hand.addEventListener('pointerleave', () => { up = null; layout(); });
@@ -120,8 +120,10 @@
     if (!d.on) return;
     dragged = true; setTimeout(() => { dragged = false; }, 0);
     fan.classList.remove('is-drag');
-    // a flick carries on a little before it settles
+    // a flick carries on a little, then the nearest card settles in the middle
     pan += d.v * 220;
+    const xs = place().spots.map((s) => s.x);
+    pan -= xs.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
     layout();
   };
   fan.addEventListener('pointerup', release);
