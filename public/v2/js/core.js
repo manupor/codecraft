@@ -1,6 +1,6 @@
 // Shared bits: copy buttons, a tab-list helper, the agent tabs, section entrances, the nav's stuck state and the GitHub button.
 (function () {
-  const legacy = { contact: 'install', about: 'founder', process: 'how', services: 'themes' }[location.hash.slice(1)];
+  const legacy = { contact: 'install', about: 'founder', process: 'how' }[location.hash.slice(1)];
   if (legacy) { history.replaceState(null, '', '#' + legacy); document.getElementById(legacy)?.scrollIntoView(); }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   window.HM = { reduce };

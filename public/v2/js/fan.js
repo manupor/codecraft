@@ -18,35 +18,35 @@
   const row = [];
   desks.forEach((d, i) => { row.push(d); if (phones[i]) row.push(phones[i]); });
   const mid = (row.length - 1) / 2;
-  let up = null;
+  let up = null, pan = 0;
 
-  // each card's place: its slot's centre along the row, a shallow arc, a slight lean
+  // the row is a loop: each card's centre along it, shifted by the drag and wrapped so the hand never runs out
   const place = () => {
     const W = desks[0].offsetWidth || 400, P = phones[0] ? phones[0].offsetWidth : W * 0.3;
     const gap = Math.max(14, W * 0.07);
     const xs = [];
     let x = 0;
     row.forEach((c, k) => { const w = c.dataset.kind === 'desk' ? W : P; if (k) x += gap; xs.push(x + w / 2); x += w; });
-    const c0 = xs[Math.round(mid)];
-    return row.map((c, k) => {
-      const dx = xs[k] - c0, u = dx / W;
-      return { c, x: dx, y: u * u * W * 0.055, r: u * 2.9 };
-    });
+    const c0 = xs[Math.round(mid)], T = x + gap;
+    const wrap = (v) => ((((v + T / 2) % T) + T) % T) - T / 2;
+    return { W, T, spots: row.map((c, k) => ({ c, x: wrap(xs[k] - c0 + pan) })) };
   };
   const layout = () => {
-    const W = desks[0].offsetWidth || 400;
-    const spots = place();
-    const ui = up ? row.indexOf(up) : -1;
-    const half = hero.clientWidth / 2;
-    spots.forEach(({ c, x, y, r }, k) => {
-      // a card the hero clips entirely out of view takes no tab stop
-      c.tabIndex = Math.abs(x) - c.offsetWidth / 2 < half ? 0 : -1;
-      if (ui >= 0) {
-        if (k === ui) { y -= W * 0.1; r *= 0.4; }
-        else x += Math.sign(k - ui) * W * (Math.abs(k - ui) === 1 ? 0.06 : 0.035);
-      }
+    const { W, T, spots } = place();
+    const ux = up ? spots[row.indexOf(up)].x : null;
+    spots.forEach(({ c, x }) => {
+      // a shallow arc and a slight lean, from the card's place on screen
+      const u = x / W, d = ux === null ? 0 : x - ux;
+      let y = u * u * W * 0.055, r = u * 2.9;
+      if (c === up) { y -= W * 0.1; r *= 0.4; }
+      else if (ux !== null) x += Math.sign(d) * W * (Math.abs(d) < W ? 0.06 : 0.035);
+      // a card wrapping round the back of the loop jumps there instead of sliding across the hand
+      const jump = c._x !== undefined && Math.abs(x - c._x) > T / 2;
+      c._x = x;
+      if (jump) c.classList.add('is-wrap');
       c.style.setProperty('--t', `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`);
-      c.style.zIndex = String(20 - Math.round(Math.abs(k - mid) * 2));
+      if (jump) { void c.offsetWidth; c.classList.remove('is-wrap'); }
+      c.style.zIndex = String(20 - Math.round((Math.abs(x) / W) * 2));
       c.classList.toggle('is-up', c === up);
     });
     if (bar) {
@@ -54,8 +54,9 @@
       chips.forEach((ch, k) => ch.classList.toggle('is-pick', k === ui));
     }
   };
-  const gather = () => row.forEach((c, k) => { c.style.setProperty('--t', `translate(${(k - mid) * 4}px, 170%) rotate(${(k - mid) * 1.2}deg)`); c.classList.remove('is-up'); });
+  const gather = () => row.forEach((c, k) => { c.style.setProperty('--t', `translate(${(k - mid) * 4}px, 170%) rotate(${(k - mid) * 1.2}deg)`); c.classList.remove('is-up'); delete c._x; });
   const deal = (delay = 0) => {
+    pan = 0;
     row.forEach((c, k) => { c.style.transitionDelay = reduce ? '0ms' : `${delay + Math.abs(k - mid) * 55}ms`; });
     requestAnimationFrame(() => requestAnimationFrame(layout));
     setTimeout(() => row.forEach((c) => { c.style.transitionDelay = ''; }), delay + 1100);
@@ -67,9 +68,15 @@
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-in')));
   if (reduce) layout(); else { gather(); deal(200); }
 
-  const lift = (c) => { if (c === up) return; up = c; layout(); };
-  hand.addEventListener('pointerover', (e) => { const c = e.target.closest('.card'); if (c) lift(c); });
-  hand.addEventListener('focusin', (e) => { const c = e.target.closest('.card'); if (c) lift(c); });
+  const lift = (c) => { if (c === up || drag) return; up = c; layout(); };
+  hand.addEventListener('pointerover', (e) => { const c = e.target.closest('.card'); if (c && e.pointerType === 'mouse') lift(c); });
+  hand.addEventListener('focusin', (e) => {
+    const c = e.target.closest('.card'); if (!c) return;
+    // a card tabbed to off screen slides the row until it's in view
+    const x = place().spots[row.indexOf(c)].x;
+    if (Math.abs(x) > hero.clientWidth / 2 - c.offsetWidth / 2) pan -= x;
+    lift(c);
+  });
   hand.addEventListener('pointerleave', () => { up = null; layout(); });
   hand.addEventListener('focusout', (e) => { if (!hand.contains(e.relatedTarget)) { up = null; layout(); } });
   // the colour bar works the other way too: a swatch under the pointer lifts its card
@@ -81,6 +88,47 @@
     const dx = (e.clientX / innerWidth - 0.5) * 2;
     hand.style.transform = `translateX(${(dx * 10).toFixed(1)}px)`;
   });
+
+  // drag the row sideways with a mouse or a finger; vertical swipes still scroll the page
+  let drag = null, dragged = false;
+  fan.addEventListener('dragstart', (e) => e.preventDefault());
+  fan.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('[data-fan-deal]')) return;
+    drag = { id: e.pointerId, x0: e.clientX, p0: pan, x: e.clientX, t: e.timeStamp, v: 0, on: false };
+  });
+  fan.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!e.buttons) { drag = null; return; }
+    const dx = e.clientX - drag.x0;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6) return;
+      drag.on = true; up = null;
+      fan.setPointerCapture(e.pointerId);
+      fan.classList.add('is-drag');
+    }
+    const dt = e.timeStamp - drag.t;
+    if (dt > 0) drag.v = (e.clientX - drag.x) / dt;
+    drag.x = e.clientX; drag.t = e.timeStamp;
+    pan = drag.p0 + dx;
+    layout();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    dragged = true; setTimeout(() => { dragged = false; }, 0);
+    fan.classList.remove('is-drag');
+    // a flick carries on a little, then the nearest card settles in the middle
+    // capped well under half the loop, or the cards would take the short way round, backwards
+    const { T } = place(), fling = T / 4;
+    if (e.timeStamp - d.t < 80) pan += Math.max(-fling, Math.min(fling, d.v * 220));
+    const xs = place().spots.map((s) => s.x);
+    pan -= xs.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
+    layout();
+  };
+  fan.addEventListener('pointerup', release);
+  fan.addEventListener('pointercancel', release);
+  fan.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
 
   // a card opens its theme in the gallery below (a modified click still opens the page itself)
   hand.addEventListener('click', (e) => {
