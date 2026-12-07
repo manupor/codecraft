@@ -22,10 +22,10 @@
     if (!menu.classList.contains('is-open')) return;
     if (e.key === 'Escape') return set(false, true);
     if (e.key !== 'Tab') return;
-    const stops = [btn, ...menu.querySelectorAll('a')];
+    const stops = [...document.querySelectorAll('[data-nav] a, [data-nav] button, [data-menu] a')];
     const i = stops.indexOf(document.activeElement);
     const next = stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length];
     e.preventDefault();
-    next.focus({ preventScroll: true });
+    next.focus();
   });
 })();
