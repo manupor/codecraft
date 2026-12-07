@@ -161,6 +161,8 @@ svg path, svg rect { vector-effect: non-scaling-stroke; }
 .gh { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); height: 38px; padding: 0 var(--s-4) 0 var(--s-3); border-radius: var(--r-pill); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); text-decoration: none; font-size: var(--text-ui); font-weight: 500; transition: box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease); }
 .gh:hover { background: var(--white); box-shadow: inset 0 0 0 1px var(--ink-2), 0 6px 16px -10px var(--sh-a45); }
 .gh:active { transform: scale(0.97); }
+.gh--cta { margin-right: 8px; padding: 0 var(--s-4); background: var(--ink); color: var(--paper); box-shadow: none; }
+.gh--cta:hover { background: var(--ink-2); color: var(--paper); box-shadow: 0 6px 16px -10px var(--sh-a45); }
 .gh__mark { width: 17px; height: 17px; transform-origin: 50% 60%; }
 .gh:hover .gh__mark { animation: gh-nod 620ms var(--ease-out); }
 @keyframes gh-nod { 30% { transform: rotate(-14deg) scale(1.08); } 60% { transform: rotate(8deg); } }
@@ -176,6 +178,7 @@ svg path, svg rect { vector-effect: non-scaling-stroke; }
 .odo__col span { display: block; height: 1.2em; }
 .nav.is-dark .gh { background: transparent; color: var(--on-ink); box-shadow: inset 0 0 0 1px var(--on-ink-line-2); }
 .nav.is-dark .gh:hover { background: var(--ink-raise-2); box-shadow: inset 0 0 0 1px var(--on-ink-2); }
+.nav.is-dark .gh--cta, .nav.is-dark .gh--cta:hover { background: var(--paper); color: var(--ink); box-shadow: none; }
 .nav.is-dark .gh__count::before { background: var(--on-ink-line-2); }
 .nav.is-dark .gh__star { stroke: var(--on-ink-muted); }
 
@@ -195,6 +198,14 @@ svg path, svg rect { vector-effect: non-scaling-stroke; }
 .hero__sub { margin-top: var(--s-5); font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem); color: var(--muted); }
 .install { display: inline-flex; align-items: center; gap: var(--s-3); margin-top: var(--s-6); height: 52px; padding: 0 var(--s-2) 0 var(--s-5); border-radius: var(--r-pill); background: var(--paper); box-shadow: var(--shadow-2); font-family: var(--font-mono); font-size: 0.9375rem; }
 .install__caret { color: var(--accent); }
+a.install { color: inherit; text-decoration: none; transition: box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease); }
+a.install:hover { box-shadow: var(--shadow-card); }
+a.install:active { transform: scale(0.98); }
+a.install:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.install__go { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-pill); background: var(--ink); color: var(--paper); transition: transform var(--dur) var(--ease-spring); }
+.install__go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+a.install:hover .install__go { transform: translateX(2px); }
+.install--ink .install__go { background: var(--paper); color: var(--ink); }
 .install__cmd { min-width: 0; overflow-x: auto; scrollbar-width: none; font-size: inherit; color: var(--ink); white-space: nowrap; }
 .install__cmd::-webkit-scrollbar { display: none; }
 .install .copy { width: 38px; height: 38px; }
@@ -496,7 +507,8 @@ svg path, svg rect { vector-effect: non-scaling-stroke; }
   .th-dlg__name { font-size: 1.5rem; }
   .guides { width: 50%; height: 50%; }
   .gh__label { display: none; }
-  .gh--lang .gh__label { display: inline; }
+  .gh--lang .gh__label, .gh--cta .gh__label { display: inline; }
+  .gh--cta { padding: 0 var(--s-3); }
   .hero { min-height: 0; padding-bottom: 0; }
   .fan { flex: none; min-height: 0; margin-top: var(--s-6); }
   .fan { --dw: 230px; height: 240px; }
