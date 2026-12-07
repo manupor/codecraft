@@ -119,7 +119,9 @@
     dragged = true; setTimeout(() => { dragged = false; }, 0);
     fan.classList.remove('is-drag');
     // a flick carries on a little, then the nearest card settles in the middle
-    if (e.timeStamp - d.t < 80) pan += d.v * 220;
+    // capped well under half the loop, or the cards would take the short way round, backwards
+    const { T } = place(), fling = T / 4;
+    if (e.timeStamp - d.t < 80) pan += Math.max(-fling, Math.min(fling, d.v * 220));
     const xs = place().spots.map((s) => s.x);
     pan -= xs.reduce((a, b) => (Math.abs(b) < Math.abs(a) ? b : a));
     layout();
