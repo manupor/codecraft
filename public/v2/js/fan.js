@@ -37,7 +37,10 @@
     const W = desks[0].offsetWidth || 400;
     const spots = place();
     const ui = up ? row.indexOf(up) : -1;
+    const half = hero.clientWidth / 2;
     spots.forEach(({ c, x, y, r }, k) => {
+      // a card the hero clips entirely out of view takes no tab stop
+      c.tabIndex = Math.abs(x) - c.offsetWidth / 2 < half ? 0 : -1;
       if (ui >= 0) {
         if (k === ui) { y -= W * 0.1; r *= 0.4; }
         else x += Math.sign(k - ui) * W * (Math.abs(k - ui) === 1 ? 0.06 : 0.035);
