@@ -111,13 +111,13 @@ export default function DisenoWebCostaRicaPage() {
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                href="/#contact"
+                href="/es#install"
                 className="inline-flex items-center px-6 py-3 rounded-md bg-[#8b5cf6] text-white text-sm font-medium hover:bg-[#7c3aed] transition-colors"
               >
                 Agendar una llamada
               </Link>
               <Link
-                href="/#services"
+                href="/services"
                 className="inline-flex items-center px-6 py-3 rounded-md border border-[#ffffff15] text-[#9ca3af] text-sm font-medium hover:border-[#8b5cf6] hover:text-[#efece7] transition-colors"
               >
                 Ver todos los servicios
@@ -250,7 +250,7 @@ export default function DisenoWebCostaRicaPage() {
               una estructura clara, un plan y un presupuesto sin compromiso.
             </p>
             <Link
-              href="/#contact"
+              href="/es#install"
               className="inline-flex items-center px-8 py-3 rounded-md bg-[#8b5cf6] text-white text-sm font-medium hover:bg-[#7c3aed] transition-colors"
             >
               Agendar una llamada
