@@ -12,7 +12,7 @@
   const reduce = HM.reduce.matches;
   wheel.style.setProperty('--n', n);
 
-  let turn = 0, vel = 0, target = null, drag = false, lastX = 0, lastT = 0, moved = 0, idle = !reduce, front = -1, raf = 0, visible = false;
+  let turn = 0, vel = 0, target = null, drag = false, lastX = 0, lastT = 0, moved = 0, idle = !reduce, front = -1, raf = 0, visible = false, down = null;
 
   const radius = () => {
     const w = wheel.querySelector('.wheel__stage').getBoundingClientRect().width;
@@ -67,6 +67,8 @@
     if (e.button !== 0) return;
     drag = true; idle = false; target = null; vel = 0; moved = 0; lastX = e.clientX; lastT = performance.now();
     wheel.classList.add('is-drag');
+    down = e.target.closest('.wheel__card');
+    try { wheel.setPointerCapture(e.pointerId); } catch (err) {}
     go();
   });
   wheel.addEventListener('pointermove', (e) => {
@@ -74,8 +76,6 @@
     const now = performance.now(), dx = e.clientX - lastX;
     const deg = dx * (step / (cards[0].offsetWidth * 0.9));
     turn += deg; moved += Math.abs(dx);
-    // capture only once it is a drag, so a plain click still reaches the card under the pointer
-    if (moved > 6 && !wheel.hasPointerCapture(e.pointerId)) { try { wheel.setPointerCapture(e.pointerId); } catch (err) {} }
     vel = deg / Math.max(1, now - lastT) * 16;
     lastX = e.clientX; lastT = now;
   });
@@ -90,11 +90,15 @@
   wheel.addEventListener('lostpointercapture', release);
 
   // a drag never opens a page; a click on a side page brings it round instead of opening it
+  // pointer capture retargets the click to the wheel, so the card comes from pointerdown and the front one is opened here
   wheel.addEventListener('click', (e) => {
-    const c = e.target.closest('.wheel__card'); if (!c) return;
+    const own = e.target.closest('.wheel__card');
+    const c = own || (e.target === wheel ? down : null); down = null;
+    if (!c) return;
     if (moved > 6) { e.preventDefault(); return; }
     const k = cards.indexOf(c);
     if (k !== frontOf(turn)) { e.preventDefault(); to(k); }
+    else if (!own) window.open(c.href, '_blank', 'noopener');
   }, true);
 
   // a horizontal swipe on a trackpad turns it too
