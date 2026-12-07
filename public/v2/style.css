@@ -201,6 +201,9 @@ svg path, svg rect { vector-effect: non-scaling-stroke; }
 .hero__for { margin-top: var(--s-4); font-size: var(--text-small); color: var(--muted); }
 
 .fan { --dw: clamp(200px, min(20vw + 90px, 46vh), 540px); position: relative; flex: 1; min-height: clamp(300px, 44vh, 470px); margin-top: var(--s-6); }
+.fan { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.fan.is-drag { cursor: grabbing; }
+.fan.is-drag .card { transition: box-shadow var(--dur) var(--ease); }
 .fan::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 25; height: 26%; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
 .fan__hand { position: absolute; left: 50%; top: 0; width: 0; height: 0; transition: transform 600ms var(--ease-out); }
 .card { position: absolute; top: var(--s-7); left: 0; display: block; text-decoration: none; transform-origin: 50% 100%; transform: var(--t); transition: transform 720ms var(--ease-spring), box-shadow var(--dur) var(--ease); will-change: transform; }

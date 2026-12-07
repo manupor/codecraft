@@ -18,7 +18,7 @@
   const row = [];
   desks.forEach((d, i) => { row.push(d); if (phones[i]) row.push(phones[i]); });
   const mid = (row.length - 1) / 2;
-  let up = null;
+  let up = null, pan = 0;
 
   // each card's place: its slot's centre along the row, a shallow arc, a slight lean
   const place = () => {
@@ -38,7 +38,10 @@
     const spots = place();
     const ui = up ? row.indexOf(up) : -1;
     const half = hero.clientWidth / 2;
+    const lim = Math.abs(spots[0].x);
+    pan = Math.max(-lim, Math.min(lim, pan));
     spots.forEach(({ c, x, y, r }, k) => {
+      x += pan;
       // a card the hero clips entirely out of view takes no tab stop
       c.tabIndex = Math.abs(x) - c.offsetWidth / 2 < half ? 0 : -1;
       if (ui >= 0) {
@@ -56,6 +59,7 @@
   };
   const gather = () => row.forEach((c, k) => { c.style.setProperty('--t', `translate(${(k - mid) * 4}px, 170%) rotate(${(k - mid) * 1.2}deg)`); c.classList.remove('is-up'); });
   const deal = (delay = 0) => {
+    pan = 0;
     row.forEach((c, k) => { c.style.transitionDelay = reduce ? '0ms' : `${delay + Math.abs(k - mid) * 55}ms`; });
     requestAnimationFrame(() => requestAnimationFrame(layout));
     setTimeout(() => row.forEach((c) => { c.style.transitionDelay = ''; }), delay + 1100);
@@ -67,9 +71,15 @@
   requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-in')));
   if (reduce) layout(); else { gather(); deal(200); }
 
-  const lift = (c) => { if (c === up) return; up = c; layout(); };
-  hand.addEventListener('pointerover', (e) => { const c = e.target.closest('.card'); if (c) lift(c); });
-  hand.addEventListener('focusin', (e) => { const c = e.target.closest('.card'); if (c) lift(c); });
+  const lift = (c) => { if (c === up || drag) return; up = c; layout(); };
+  hand.addEventListener('pointerover', (e) => { const c = e.target.closest('.card'); if (c && e.pointerType === 'mouse') lift(c); });
+  hand.addEventListener('focusin', (e) => {
+    const c = e.target.closest('.card'); if (!c) return;
+    // a card tabbed to off screen slides the row until it's in view
+    const s = place()[row.indexOf(c)], half = hero.clientWidth / 2 - c.offsetWidth / 2;
+    if (Math.abs(s.x + pan) > half) pan = -s.x;
+    lift(c);
+  });
   hand.addEventListener('pointerleave', () => { up = null; layout(); });
   hand.addEventListener('focusout', (e) => { if (!hand.contains(e.relatedTarget)) { up = null; layout(); } });
   // the colour bar works the other way too: a swatch under the pointer lifts its card
@@ -81,6 +91,42 @@
     const dx = (e.clientX / innerWidth - 0.5) * 2;
     hand.style.transform = `translateX(${(dx * 10).toFixed(1)}px)`;
   });
+
+  // drag the row sideways with a mouse or a finger; vertical swipes still scroll the page
+  let drag = null, dragged = false;
+  fan.addEventListener('dragstart', (e) => e.preventDefault());
+  fan.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('[data-fan-deal]')) return;
+    drag = { id: e.pointerId, x0: e.clientX, p0: pan, x: e.clientX, t: e.timeStamp, v: 0, on: false };
+  });
+  fan.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.on) {
+      if (Math.abs(dx) < 6) return;
+      drag.on = true; up = null;
+      fan.setPointerCapture(e.pointerId);
+      fan.classList.add('is-drag');
+    }
+    const dt = e.timeStamp - drag.t;
+    if (dt > 0) drag.v = (e.clientX - drag.x) / dt;
+    drag.x = e.clientX; drag.t = e.timeStamp;
+    pan = drag.p0 + dx;
+    layout();
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    dragged = true; setTimeout(() => { dragged = false; }, 0);
+    fan.classList.remove('is-drag');
+    // a flick carries on a little before it settles
+    pan += d.v * 220;
+    layout();
+  };
+  fan.addEventListener('pointerup', release);
+  fan.addEventListener('pointercancel', release);
+  fan.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
 
   // a card opens its theme in the gallery below (a modified click still opens the page itself)
   hand.addEventListener('click', (e) => {
