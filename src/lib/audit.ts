@@ -105,6 +105,7 @@ export function inspect(page: Pick<Page, "url" | "body" | "bytes" | "ms" | "head
   const imgs = tags("img");
   const noAlt = imgs.filter((i) => attr(i, "alt") === undefined && !/\salt[\s/>]/i.test(i)).length;
   const hrefs = tags("a").map((a) => attr(a, "href") ?? "").join("\n");
+  const hasContactForm = (markup.match(/<form\b[\s\S]*?<\/form\s*>/gi) ?? []).some((f) => /<textarea\b|type\s*=\s*["']?tel\b/i.test(f));
   const robots = `${meta("robots")} ${meta("googlebot")} ${page.headers["x-robots-tag"] ?? ""}`;
   return [
     { id: "https", weight: 12, ok: page.url.protocol === "https:" },
@@ -113,7 +114,7 @@ export function inspect(page: Pick<Page, "url" | "body" | "bytes" | "ms" | "head
     { id: "title", weight: 10, ok: title.length >= 15 && title.length <= 70, value: String(title.length) },
     { id: "description", weight: 8, ok: description.length >= 50 && description.length <= 170, value: String(description.length) },
     { id: "h1", weight: 7, ok: h1 >= 1, value: String(h1) },
-    { id: "contact", weight: 10, ok: /^(tel:|mailto:|https?:\/\/(wa\.me|api\.whatsapp\.com))|\/cdn-cgi\/l\/email-protection|contact/im.test(hrefs) || tags("form").length > 0 },
+    { id: "contact", weight: 10, ok: /^(tel:|mailto:|https?:\/\/(wa\.me|api\.whatsapp\.com))|\/cdn-cgi\/l\/email-protection|contact/im.test(hrefs) || hasContactForm },
     { id: "share", weight: 6, ok: Boolean(meta("og:image") && meta("og:title")) },
     { id: "response", weight: 7, ok: page.ms < 1000, value: String(page.ms) },
     { id: "compression", weight: 2, ok: Boolean(page.headers["content-encoding"]) || page.bytes < 20_000 },
