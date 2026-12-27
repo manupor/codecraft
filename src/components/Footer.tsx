@@ -5,17 +5,17 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useContactModal } from "@/components/HomeClient";
 
 const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/#founder" },
+  { label: "Process", href: "/#how" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 const NAV_ES = [
-  { label: "Servicios", href: "#services" },
-  { label: "Nosotros", href: "#about" },
-  { label: "Proceso", href: "#process" },
-  { label: "Preguntas", href: "#faq" },
+  { label: "Servicios", href: "/es#services" },
+  { label: "Nosotros", href: "/es#founder" },
+  { label: "Proceso", href: "/es#how" },
+  { label: "Preguntas", href: "/es#faq" },
 ];
 
 export default function Footer() {

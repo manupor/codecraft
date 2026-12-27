@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: "Legaltech · Diseño web para despachos jurídicos en Costa Rica – Codecraftt",
   description:
     "Codecraftt diseña sitios web, portales y herramientas digitales para despachos jurídicos en Costa Rica. Proyectos entregados en 2 semanas, desde $900 USD. Captación de clientes, imagen profesional y automatizaciones legales.",
-  alternates: { canonical: "https://www.codecraftt.com/services/legaltech" },
+  alternates: { canonical: "https://codecraftt.com/services/legaltech" },
   openGraph: {
     title: "Legaltech · Diseño web para despachos jurídicos en Costa Rica – Codecraftt",
     description:
       "Sitios web profesionales, branding y herramientas digitales para firmas y despachos jurídicos en Costa Rica y América Latina. Diseñados para captar clientes y proyectar confianza.",
-    url: "https://www.codecraftt.com/services/legaltech",
+    url: "https://codecraftt.com/services/legaltech",
     siteName: "CodeCraftt",
     type: "website",
   },
@@ -112,7 +112,7 @@ const serviceJsonLd = {
   provider: {
     "@type": "Organization",
     name: "Codecraftt",
-    url: "https://www.codecraftt.com",
+    url: "https://codecraftt.com",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Curridabat",

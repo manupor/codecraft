@@ -43,7 +43,7 @@ export default function PricingPage() {
         { text: "Delivered in < 5 business days", included: true },
       ],
       cta: "Get Started",
-      href: "mailto:hola@codecraftt.com?subject=Business Website Inquiry",
+      href: "mailto:hello@codecraftt.com?subject=Business Website Inquiry",
       highlighted: false,
     },
     {
@@ -60,7 +60,7 @@ export default function PricingPage() {
         { text: "Scalable architecture", included: true },
       ],
       cta: "Book a Strategy Call",
-      href: "mailto:hola@codecraftt.com?subject=Custom Web App Inquiry",
+      href: "mailto:hello@codecraftt.com?subject=Custom Web App Inquiry",
       highlighted: false,
     },
   ];

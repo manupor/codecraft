@@ -25,7 +25,7 @@ export default function ServicesPage() {
         "Backend API development"
       ],
       cta: "Start Your Project",
-      href: "mailto:hola@codecraftt.com?subject=Mobile App Development Inquiry"
+      href: "mailto:hello@codecraftt.com?subject=Mobile App Development Inquiry"
     },
     {
       icon: Store,
@@ -61,7 +61,7 @@ export default function ServicesPage() {
         "Cloud AI deployment"
       ],
       cta: "Book a Call",
-      href: "mailto:hola@codecraftt.com?subject=AI Solutions Inquiry"
+      href: "mailto:hello@codecraftt.com?subject=AI Solutions Inquiry"
     }
   ];
 
@@ -151,7 +151,7 @@ export default function ServicesPage() {
                 Whether you're launching a startup or upgrading your technology stack, CodeCraftt can help you build the right solution.
               </p>
               <a
-                href="mailto:hola@codecraftt.com"
+                href="mailto:hello@codecraftt.com"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition-all duration-200"
               >
                 Schedule a Free Consultation

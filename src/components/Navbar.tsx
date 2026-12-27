@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#founder" },
+  { label: "Services", href: "/#services" },
+  { label: "Work", href: "/#themes" },
 ];
 
 export default function Navbar() {
@@ -34,7 +34,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          <a href="#" className="flex items-center gap-2">
+          <a href="/" className="flex items-center gap-2">
             <img src="/codecraftt-logo.png" alt="CodeCraft" className="h-12 w-auto" />
           </a>
 
@@ -49,7 +49,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#quote"
               className="text-sm font-semibold px-5 py-2.5 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] text-black hover:shadow-lg hover:shadow-green-500/50 transition-all duration-200"
             >
               Get a Quote
@@ -86,7 +86,7 @@ export default function Navbar() {
               ))}
               <div className="mt-4 pt-4 border-t border-white/10">
                 <a
-                  href="#contact"
+                  href="/#quote"
                   onClick={() => setMobileOpen(false)}
                   className="text-sm font-bold px-5 py-2.5 rounded-full bg-gradient-to-r from-[#10B981] to-[#059669] text-black text-center hover:shadow-lg transition-colors block"
                 >

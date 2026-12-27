@@ -127,7 +127,7 @@ export default function AboutPage() {
                   Start with a $50 Landing Page →
                 </a>
                 <a
-                  href="mailto:hola@codecraftt.com"
+                  href="mailto:hello@codecraftt.com"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition-all duration-200"
                 >
                   Email Us
