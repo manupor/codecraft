@@ -33,7 +33,8 @@
 
   const draw = (d) => {
     const bad = d.checks.filter((c) => !c.ok);
-    const url = `${location.origin}${location.pathname}?url=${encodeURIComponent(d.host)}`;
+    const checked = d.url === `https://${d.host}/` ? d.host : d.url;
+    const url = `${location.origin}${location.pathname}?url=${encodeURIComponent(checked)}`;
     history.replaceState(null, '', url);
     const top = el('div', 'audit__top'), num = el('p', 'audit__score'), say = el('div');
     num.append(el('b', d.score >= 85 ? 'is-good' : d.score >= 60 ? 'is-mid' : 'is-low', String(d.score)), el('span', '', t.of));

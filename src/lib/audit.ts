@@ -143,5 +143,5 @@ export async function audit(input: string) {
   const checks = inspect(page, { robots: hasRobots, sitemap: /<(urlset|sitemapindex)\b/i.test(sitemap) || /^\s*sitemap\s*:/im.test(robots) });
   const total = checks.reduce((n, c) => n + c.weight, 0);
   const score = Math.round((checks.reduce((n, c) => n + (c.ok ? c.weight : 0), 0) / total) * 100);
-  return { host: page.url.hostname, score, checks: checks.sort((a, b) => Number(a.ok) - Number(b.ok) || b.weight - a.weight) };
+  return { host: page.url.hostname, url: page.url.href, score, checks: checks.sort((a, b) => Number(a.ok) - Number(b.ok) || b.weight - a.weight) };
 }
