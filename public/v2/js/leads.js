@@ -34,6 +34,8 @@
     `${t.page}: ${location.origin + location.pathname}`,
   ].filter(Boolean).join('\n');
 
+  // The buttons ship disabled so the form can never submit natively and put its fields in the URL.
+  form.querySelectorAll('button').forEach((b) => { b.disabled = false; });
   form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
