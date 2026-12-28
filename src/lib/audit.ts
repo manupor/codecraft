@@ -96,8 +96,8 @@ export function inspect(page: Pick<Page, "url" | "body" | "bytes" | "ms" | "head
   const tags = (name: string) => markup.match(new RegExp(`<${name}\\b[^>]*>`, "gi")) ?? [];
   const metas = tags("meta");
   const meta = (key: string) => {
-    const tag = metas.find((m) => (attr(m, "name") ?? attr(m, "property"))?.toLowerCase() === key);
-    return tag ? attr(tag, "content") ?? "" : "";
+    const same = metas.filter((m) => (attr(m, "name") ?? attr(m, "property"))?.toLowerCase() === key);
+    return same.map((m) => attr(m, "content")).find(Boolean) ?? "";
   };
   const title = (markup.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "").replace(/\s+/g, " ").trim();
   const description = meta("description");
@@ -136,7 +136,8 @@ export async function audit(input: string) {
     if (err instanceof AuditError && err.code === "invalid") throw err;
     throw new AuditError("unreachable");
   }
-  if (page.status >= 400) throw new AuditError("unreachable");
+  // Bot walls answer 202 or a captcha page. Scoring that would blame the site for a page nobody sees.
+  if (page.status !== 200 || page.headers["sg-captcha"] || page.headers["cf-mitigated"]) throw new AuditError("unreachable");
   if (!/html/i.test(page.headers["content-type"] ?? "")) throw new AuditError("not_html");
   const quiet = (p: string) => follow(new URL(p, page.url), signal).then((r) => (r.status === 200 ? r.body : ""), () => "");
   const [robots, sitemap] = await Promise.all([quiet("/robots.txt"), quiet("/sitemap.xml")]);
