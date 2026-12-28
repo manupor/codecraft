@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: "Diseño web profesional en Costa Rica – Codecraftt",
   description:
     "Sitios web profesionales para despachos jurídicos y pymes en Costa Rica. Diseño claro, orientado a captar clientes, con SEO e integración para herramientas de IA.",
-  alternates: { canonical: "https://www.codecraftt.com/services/diseno-web-costa-rica" },
+  alternates: { canonical: "https://codecraftt.com/services/diseno-web-costa-rica" },
   openGraph: {
     title: "Diseño web profesional en Costa Rica – Codecraftt",
     description:
       "Diseñamos y desarrollamos sitios web para despachos jurídicos, pymes y empresas de servicios en Costa Rica y América Latina.",
-    url: "https://www.codecraftt.com/services/diseno-web-costa-rica",
+    url: "https://codecraftt.com/services/diseno-web-costa-rica",
     siteName: "CodeCraftt",
   },
 };
@@ -66,7 +66,7 @@ const serviceJsonLd = {
   provider: {
     "@type": "Organization",
     name: "Codecraftt",
-    url: "https://www.codecraftt.com",
+    url: "https://codecraftt.com",
   },
   areaServed: ["Costa Rica", "United States", "Latin America"],
   description:

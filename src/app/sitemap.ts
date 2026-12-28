@@ -1,21 +1,20 @@
 import { MetadataRoute } from "next";
+import { PAGES } from "@/content/growth-pages";
+import { SITE, pageUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://www.codecraftt.com";
-  const now = new Date();
-
+  const pair = (en: string, es: string) => {
+    const languages = { en: pageUrl("en", en), es: pageUrl("es", es) };
+    return [
+      { url: languages.en, alternates: { languages } },
+      { url: languages.es, alternates: { languages } },
+    ];
+  };
   return [
-    {
-      url: base,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${base}/es`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
+    ...pair("", ""),
+    ...PAGES.flatMap((p) => pair(p.en.slug, p.es.slug)),
+    { url: `${SITE}/about` },
+    { url: `${SITE}/services/legaltech` },
+    { url: `${SITE}/services/diseno-web-costa-rica` },
   ];
 }
