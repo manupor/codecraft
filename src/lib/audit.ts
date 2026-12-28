@@ -109,7 +109,7 @@ export function inspect(page: Pick<Page, "url" | "body" | "bytes" | "ms" | "head
   const robots = `${meta("robots")} ${meta("googlebot")} ${page.headers["x-robots-tag"] ?? ""}`;
   return [
     { id: "https", weight: 12, ok: page.url.protocol === "https:" },
-    { id: "indexable", weight: 14, ok: !/noindex|\bnone\b/i.test(robots) },
+    { id: "indexable", weight: 14, ok: !/(^|[\s,])(noindex|none)(?=[\s,]|$)/i.test(robots) },
     { id: "mobile", weight: 12, ok: /width\s*=\s*device-width/i.test(meta("viewport")) },
     { id: "title", weight: 10, ok: title.length >= 15 && title.length <= 70, value: String(title.length) },
     { id: "description", weight: 8, ok: description.length >= 50 && description.length <= 170, value: String(description.length) },
